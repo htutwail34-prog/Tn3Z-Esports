@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tn3Z Esports | The New Era is Here</title>
+    <style>
+        /* --- Base & Scroll --- */
+        html {
+            scroll-behavior: smooth; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Dark background with a slight mesh-like tint */
+        body {
+            background-color: #0b0b0f;
+            color: #ffffff;
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0b0b0f 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* --- Liquid Glass Effect (Glassmorphism) Class --- */
+        .liquid-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0;
+        }
+        
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Header / Navbar */
+        header {
+            background: rgba(11, 11, 15, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(222, 255, 154, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #deff9a;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(222, 255, 154, 0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #deff9a;
+            text-shadow: 0 0 10px rgba(222, 255, 154, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 160px 20px;
+            background: linear-gradient(to bottom, rgba(11, 11, 15, 0.4), rgba(11, 11, 15, 0.95)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: #deff9a;
+            text-shadow: 0 0 20px rgba(222, 255, 154, 0.4);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #c9c9c9;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: 1px;
+        }
+
+        /* --- Animated Buttons (Liquid & Motion) --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            position: relative;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 40px;
+            text-transform: uppercase;
+            text-decoration: none;
+            overflow: hidden;
+            display: inline-block;
+            min-width: 220px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; 
+            left: -150%; 
+            width: 100%; 
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before { left: 150%; }
+        .btn:hover { transform: translateY(-8px) scale(1.05); }
+
+        .btn-main { 
+            background-color: #deff9a; 
+            color: #000; 
+            border: none;
+            animation: glowPulse 2.5s infinite; 
+        }
+        
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 15px rgba(222, 255, 154, 0.4); }
+            50% { box-shadow: 0 0 35px rgba(222, 255, 154, 0.8), 0 0 50px rgba(222, 255, 154, 0.3); }
+            100% { box-shadow: 0 0 15px rgba(222, 255, 154, 0.4); }
+        }
+
+        .btn-main:hover { box-shadow: 0 10px 30px rgba(222, 255, 154, 0.8); }
+
+        .btn-outline { 
+            background: rgba(255, 255, 255, 0.05); 
+            color: #ffffff; 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-outline:hover { 
+            background: rgba(255, 255, 255, 0.15); 
+            border-color: #deff9a;
+            color: #deff9a;
+            box-shadow: 0 10px 25px rgba(222, 255, 154, 0.2);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section h2 span { color: #deff9a; text-shadow: 0 0 10px rgba(222, 255, 154, 0.3);}
+
+        .sub-title {
+            color: #a0a0a0;
+            margin-bottom: 60px;
+            font-size: 18px;
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            padding: 40px 30px;
+            width: 320px;
+            text-align: left;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .card:hover { 
+            transform: translateY(-15px); 
+            border-color: rgba(222, 255, 154, 0.8); 
+            box-shadow: 0 15px 35px rgba(222, 255, 154, 0.2);
+        }
+
+        .card h3 { margin-bottom: 15px; font-size: 24px; color: #ffffff; }
+        .card p { color: #b0b0b0; font-size: 16px; margin-bottom: 25px; }
+        .card a { 
+            color: #deff9a; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 15px; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .card a:hover { letter-spacing: 3px; }
+
+        /* --- Tournaments List (GCN Style) --- */
+        .tourney-container {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .gcn-box {
+            display: flex;
+            background: rgba(15, 15, 20, 0.7);
+            border-radius: 12px;
+            border-left: 5px solid #deff9a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .gcn-box:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(222, 255, 154, 0.15);
+        }
+
+        .gcn-title-area {
+            padding: 30px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, rgba(222, 255, 154, 0.08), transparent);
+        }
+
+        .gcn-title {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            color: #deff9a;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .gcn-list {
+            padding: 30px 40px;
+            flex-grow: 1;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .gcn-list li {
+            padding: 15px 0;
+            color: #e0e0e0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: color 0.3s;
+        }
+        .gcn-list li:last-child { border-bottom: none; }
+
+        .gcn-list li::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #deff9a;
+            border-radius: 50%;
+            margin-right: 15px;
+            box-shadow: 0 0 8px #deff9a;
+        }
+        .gcn-list li:hover { color: #deff9a; }
+
+        /* --- Teams Section --- */
+        .teams-container { max-width: 1100px; margin: 0 auto; }
+        
+        .champion-box {
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: left;
+            border: 1px solid rgba(222, 255, 154, 0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .champion-box h3 { font-size: 24px; color: #deff9a; margin-bottom: 20px; text-transform: uppercase; }
+        .team-banner-img { width: 100%; border-radius: 10px; }
+
+        .team-roster-card { width: 48%; min-width: 300px; overflow: hidden; text-align: left; transition: transform 0.4s; }
+        .team-roster-card:hover { transform: translateY(-10px); border-color: #deff9a;}
+        
+        .roster-info { padding: 30px; }
+        .team-tag { background-color: #deff9a; color: #000; padding: 5px 12px; font-size: 13px; font-weight: 900; border-radius: 4px; text-transform: uppercase; }
+        .team-roster-card h4 { font-size: 28px; margin: 15px 0; text-transform: uppercase; }
+        .player-list { list-style: none; margin-top: 20px; }
+        .player-list li { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 17px; }
+        .player-list li span { color: #deff9a; font-weight: bold; font-size: 14px; margin-left: 10px;}
+
+        /* --- Management Team Section --- */
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .member-card {
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            border-color: #deff9a;
+            box-shadow: 0 15px 35px rgba(222, 255, 154, 0.15);
+        }
+
+        .member-role {
+            color: #deff9a;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            background: rgba(222, 255, 154, 0.1);
+            padding: 6px 15px;
+            border-radius: 30px;
+        }
+
+        .member-name {
+            font-size: 24px;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* --- News Section --- */
+        .news-box { padding: 50px; display: inline-block; width: 100%; max-width: 900px; transition: transform 0.3s; }
+        .news-box:hover { transform: scale(1.02); border-color: #deff9a;}
+        .news-banner { width: 100%; border-radius: 12px; margin-bottom: 30px; }
+
+        /* --- Sponsors --- */
+        .sponsors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .sponsor-card {
+            padding: 30px 15px; font-size: 18px; font-weight: 800; color: #e0e0e0;
+            text-transform: uppercase; letter-spacing: 1.5px; display: flex;
+            align-items: center; justify-content: center; text-align: center;
+            min-height: 100px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .sponsor-card:hover { border-color: #deff9a; color: #000; background: #deff9a; transform: translateY(-10px) scale(1.05); box-shadow: 0 15px 30px rgba(222, 255, 154, 0.4); }
+
+        /* Footer */
+        footer { background-color: #050508; text-align: center; padding: 50px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #666; margin-top: 40px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            .hero h1 { font-size: 42px; }
+            .section { padding: 70px 20px; }
+            .team-roster-card { width: 100%; }
+            
+            .gcn-box { flex-direction: column; border-left: none; border-top: 5px solid #deff9a; }
+            .gcn-title-area { padding: 15px; background: linear-gradient(to bottom, rgba(222, 255, 154, 0.08), transparent); }
+            .gcn-title { writing-mode: horizontal-tb; transform: none; font-size: 20px; }
+            .gcn-list { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Tn3Z Esports</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#tournaments">Tournaments</a></li>
+                <li><a href="#teams">Teams</a></li>
+                <li><a href="#management">Management</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#sponsors">Sponsors</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1 class="animate-up"><span>Tn3Z Esports</span><br>The New Era is Here</h1>
+        <p class="animate-up delay-1">Step into the ultimate battleground. We are redefining competitive gaming with relentless passion, elite rosters, and next-level broadcasts. The future of esports starts now.</p>
+        
+        <div class="btn-group animate-up delay-2">
+            <a href="https://t.me/tn3zofficial" target="_blank" class="btn btn-main">Join Telegram</a>
+            <a href="https://www.tiktok.com/@apexneon.official?_r=1&_t=ZS-96XZM6AZ3Pc" target="_blank" class="btn btn-outline">Follow TikTok</a>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Latest <span>Action</span></h2>
+        <div class="grid">
+            <div class="card liquid-glass">
+                <h3>Live Tournaments</h3>
+                <p>Watch top-tier teams compete in the latest Tn3Z Esports seasonal championships. Catch all the action live.</p>
+                <a href="https://www.youtube.com/@tn3z.official" target="_blank">Watch Now &rarr;</a>
+            </div>
+            <div class="card liquid-glass">
+                <h3>Pro Roster</h3>
+                <p>Meet the elite players representing Tn3Z Esports in global arenas across various competitive titles.</p>
+                <a href="#teams">Meet the Team &rarr;</a>
+            </div>
+            <div class="card liquid-glass">
+                <h3>Gaming Content</h3>
+                <p>Highlights, interviews, and exclusive behind-the-scenes content from our creators and pro players.</p>
+                <a href="#">View Content &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="tournaments" class="section">
+        <h2>Esports <span>League</span></h2>
+        <p class="sub-title">Tournament Series hosted by Tn3Z Esports</p>
+
+        <div class="tourney-container">
+            <div class="gcn-box liquid-glass">
+                <div class="gcn-title-area">
+                    <h3 class="gcn-title">ESPORTS LEAGUE</h3>
+                </div>
+                <ul class="gcn-list">
+                    <li>Tn3Z Super League Season 1</li>
+                    <li>Tn3Z Super League Season 2</li>
+                    <li>Tn3Z Esports Championship 2026</li>
+                    <li>Tn3Z Super League Season 3</li>
+                    <li>Tn3Z Mini Tournament Season 1</li>
+                </ul>
+            </div>
+
+            <div class="gcn-box liquid-glass">
+                <div class="gcn-title-area">
+                    <h3 class="gcn-title">REBROADCAST</h3>
+                </div>
+                <ul class="gcn-list">
+                    <li>Tn3Z X Battle Area Championship</li>
+                    <li>ThinGyan Tournament Season 4</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="teams" class="section">
+        <h2>Meet Our <span>Teams & Champions</span></h2>
+        <p class="sub-title">Discover the rising stars and official achievements of Tn3Z Esports</p>
+
+        <div class="teams-container">
+            <div class="champion-box liquid-glass">
+                <h3>Spartan Vanguard - Championship 2026 Champion</h3>
+                <img src="Tn3Z website Roster Images/IMG_20260521_141718_320.jpg" alt="Spartan Vanguard Champion" class="team-banner-img">
+            </div>
+            
+            <div class="champion-box liquid-glass" style="animation-delay: 1s;">
+                <h3>Inferno X - ThinGyan Tournament Season 4 Champion</h3>
+                <img src="Tn3Z website Roster Images/IMG_20260521_141703_783.jpg" alt="Inferno X Champion" class="team-banner-img">
+            </div>
+
+            <div class="grid">
+                <div class="team-roster-card liquid-glass">
+                    <img src="Tn3Z website Roster Images/IMG_20260521_141735_300.jpg" alt="Spartan Vanguard Line Up" style="width:100%;">
+                    <div class="roster-info">
+                        <span class="team-tag">The Defenders</span>
+                        <h4>Spartan Vanguard</h4>
+                        <ul class="player-list">
+                            <li>Johnny</li>
+                            <li>Marki</li>
+                            <li>Sekiro</li>
+                            <li>Theif V2</li>
+                            <li>Ultra Vann</li>
+                            <li>Bubble Tea <span>(SUB)</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="team-roster-card liquid-glass">
+                    <img src="Tn3Z website Roster Images/IMG_20260521_141739_223.jpg" alt="Team 10 Line Up" style="width:100%;">
+                    <div class="roster-info">
+                        <span class="team-tag">The Rising Star</span>
+                        <h4>Team 10</h4>
+                        <ul class="player-list">
+                            <li>Kuta Lynn</li>
+                            <li>Fury</li>
+                            <li>S Cubic</li>
+                            <li>Aaron 969</li>
+                            <li>Kasez</li>
+                            <li>Scarlett <span>(COACH)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="management" class="section">
+        <h2>Management <span>Team</span></h2>
+        <p class="sub-title">The driving force behind Tn3Z Esports</p>
+        
+        <div class="management-grid">
+            <div class="member-card liquid-glass">
+                <div class="member-role">CEO</div>
+                <div class="member-name">KuToRoKi</div>
+            </div>
+            
+            <div class="member-card liquid-glass">
+                <div class="member-role">Co-CEO</div>
+                <div class="member-name">Fencer</div>
+            </div>
+            
+            <div class="member-card liquid-glass">
+                <div class="member-role">Manager</div>
+                <div class="member-name">Wink</div>
+            </div>
+            
+            <div class="member-card liquid-glass">
+                <div class="member-role">Assistant Manager</div>
+                <div class="member-name">Tora MM</div>
+            </div>
+            
+            <div class="member-card liquid-glass">
+                <div class="member-role">Content Creator</div>
+                <div class="member-name">K</div>
+            </div>
+            
+            <div class="member-card liquid-glass">
+                <div class="member-role">Graphics Designer</div>
+                <div class="member-name">Jelra</div>
+            </div>
+            
+            <div class="member-card liquid-glass">
+                <div class="member-role">Motion Graphics Designer</div>
+                <div class="member-name">Vini Jr</div>
+            </div>
+            
+            <div class="member-card liquid-glass">
+                <div class="member-role">Head League Management Manager</div>
+                <div class="member-name">Marki</div>
+            </div>
+            
+            <div class="member-card liquid-glass">
+                <div class="member-role">Head League Referee</div>
+                <div class="member-name">KuTaZuKi</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="news" class="section">
+        <h2>Esports <span>News</span></h2>
+        <p class="sub-title">Latest announcements and tournament updates</p>
+        <div class="news-container">
+            <div class="news-box liquid-glass">
+                <img src="News/IMG_20260521_150530_011.jpg" alt="Tn3Z Tournament News" class="news-banner">
+                <h3 style="font-size: 28px; color: #deff9a; margin-bottom: 15px; text-transform: uppercase;">Official Live Coverage</h3>
+                <p style="color: #c9c9c9; font-size: 18px;">Don't miss the intense matches, high-stakes competition, and official live coverage powered by our technical team.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="sponsors" class="section">
+        <h2>Our <span>Sponsors & Partners</span></h2>
+        <p class="sub-title">Proudly supported by industry leaders and elite organizations</p>
+        <div class="sponsors-grid">
+            <div class="sponsor-card liquid-glass">Battle Area Championship</div>
+            <div class="sponsor-card liquid-glass">AmeOs</div>
+            <div class="sponsor-card liquid-glass">Team Easter</div>
+            <div class="sponsor-card liquid-glass">Tech News Myanmar</div>
+            <div class="sponsor-card liquid-glass">Maksieku</div>
+            <div class="sponsor-card liquid-glass">Vanadium</div>
+            <div class="sponsor-card liquid-glass">Tn3Z Esports Network</div>
+            <div class="sponsor-card liquid-glass">Maksieku Broadcast</div>
+            <div class="sponsor-card liquid-glass">Spartan Vanguard</div>
+            <div class="sponsor-card liquid-glass">SvG x Team 10</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Tn3Z Esports. All Rights Reserved.</p>
+        <p style="margin-top: 10px; font-size: 14px;">
+            Contact Us: <a href="mailto:techteen3zoffical@gmail.com" style="color: #deff9a; text-decoration: none; font-weight: bold;">techteen3zoffical@gmail.com</a>
+        </p>
+    </footer>
+
+</body>
+</html>
